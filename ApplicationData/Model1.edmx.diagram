@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="71a0b0671fbf479f837d5f6fd1e252e6" Name="Diagram1">
+        <EntityTypeShape EntityType="demka_podgotovkaModel.categories" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="demka_podgotovkaModel.ed_izms" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="demka_podgotovkaModel.manufacturers" Width="1.5" PointX="0.75" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="demka_podgotovkaModel.naimenovanies" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="demka_podgotovkaModel.punkty_vydachy" Width="1.5" PointX="8" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="demka_podgotovkaModel.roles" Width="1.5" PointX="5.75" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="demka_podgotovkaModel.statuses" Width="1.5" PointX="8" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="demka_podgotovkaModel.suppliers" Width="1.5" PointX="0.75" PointY="12.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="demka_podgotovkaModel.sysdiagrams" Width="1.5" PointX="2.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="demka_podgotovkaModel.tovary" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="demka_podgotovkaModel.users" Width="1.5" PointX="8" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="demka_podgotovkaModel.zakazy" Width="1.5" PointX="10.25" PointY="1" IsExpanded="true" />
+        <AssociationConnector Association="demka_podgotovkaModel.FK_tovary_categories" ManuallyRouted="false" />
+        <AssociationConnector Association="demka_podgotovkaModel.FK_tovary_ed_izms" ManuallyRouted="false" />
+        <AssociationConnector Association="demka_podgotovkaModel.FK_tovary_manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="demka_podgotovkaModel.FK_tovary_naimenovanies" ManuallyRouted="false" />
+        <AssociationConnector Association="demka_podgotovkaModel.FK_zakazy_punkty_vydachy" ManuallyRouted="false" />
+        <AssociationConnector Association="demka_podgotovkaModel.FK_users_roles" ManuallyRouted="false" />
+        <AssociationConnector Association="demka_podgotovkaModel.FK_zakazy_statuses" ManuallyRouted="false" />
+        <AssociationConnector Association="demka_podgotovkaModel.FK_tovary_suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="demka_podgotovkaModel.FK_zakazy_users" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

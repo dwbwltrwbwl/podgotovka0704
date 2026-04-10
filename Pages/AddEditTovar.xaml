@@ -1,0 +1,57 @@
+﻿<Page x:Class="podgotovka0704.Pages.AddEditTovar"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:podgotovka0704.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AddEditTovar">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Vertical" Margin="10">
+                <TextBlock Text="Артикул:"/>
+                <TextBox x:Name="TBArticul" Width="200"/>
+                <TextBlock Text="Наименование:"/>
+                <ComboBox x:Name="CBName"  Width="200"/>
+                <TextBlock Text="Единица измерения:"/>
+                <ComboBox x:Name="CBUnit"  Width="200"/>
+                <TextBlock Text="Цена:"/>
+                <TextBox x:Name="TBPrice" Width="200"/>
+                <TextBlock Text="Поставщик:"/>
+                <ComboBox x:Name="CBSupplier"  Width="200"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Vertical" Margin="10">
+                <TextBlock Text="Производитель:"/>
+                <ComboBox x:Name="CBManufacturer"  Width="200"/>
+                <TextBlock Text="Категория:"/>
+                <ComboBox x:Name="CBCategory"  Width="200"/>
+                <TextBlock Text="Скидка:"/>
+                <TextBox x:Name="TBDiscount" Width="200"/>
+                <TextBlock Text="Кол-во на складе:"/>
+                <TextBox x:Name="TBCountSklad" Width="200"/>
+                <TextBlock Text="Описание:"/>
+                <TextBox x:Name="TBDescription" Width="200" Height="100" TextWrapping="Wrap"/>
+                <TextBlock Text="Фото:"/>
+                <TextBox x:Name="TBPhoto" Width="200"/>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal">
+            <Button x:Name="ButtonLogOut" Content="Обратно" Margin="10" Width="100" Click="ButtonLogOut_Click"/>
+            <Button x:Name="ButtonSave" Content="Сохранить" Margin="10" Width="120" Click="ButtonSave_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

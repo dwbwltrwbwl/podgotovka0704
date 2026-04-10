@@ -1,0 +1,104 @@
+﻿<Page x:Class="podgotovka0704.Pages.DataOutput"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:podgotovka0704.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="DataOutput">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="150"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="FullUserName" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="20 10"/>
+
+        <StackPanel x:Name="FiltrSortSearch" Grid.Row="0">
+            <StackPanel Margin="10" Orientation="Horizontal">
+                <TextBlock Text="Поставщик: "/>
+                <ComboBox x:Name="CBFiltr" Width="200" SelectionChanged="CBFiltr_SelectionChanged">
+                    <ComboBoxItem Content="Все поставщики"/>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Margin="10" Orientation="Horizontal">
+                <TextBlock Text="Сортировка: "/>
+                <ComboBox x:Name="CBSort" Width="200" SelectionChanged="CBSort_SelectionChanged">
+                    <ComboBoxItem Content="Не сортировать"/>
+                    <ComboBoxItem Content="По возрастанию"/>
+                    <ComboBoxItem Content="По убыванию"/>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Margin="10" Orientation="Horizontal">
+                <TextBlock Text="Поиск: "/>
+                <TextBox x:Name="TBSearch" Width="200" TextChanged="TBSearch_TextChanged"/>
+            </StackPanel>
+        </StackPanel>
+
+        <ListView x:Name="ProductList" Grid.Row="1" MouseDoubleClick="ProductList_MouseDoubleClick">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="10" Tag="{Binding id_tovar}" Background="{Binding Background}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Width="80" Height="80" Margin="5">
+                                <Image Source="{Binding CurrentPhoto}"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1">
+                                <TextBlock FontWeight="SemiBold">
+                                    <Run Text="{Binding categories.category_name}"/>
+                                    <Run Text=" | "/>
+                                    <Run Text="{Binding naimenovanies.naimenovanie}"/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap">
+                                    <Run Text="Описание: "/>
+                                    <Run Text="{Binding description}"/>
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Поставщик: "/>
+                                    <Run Text="{Binding suppliers.supplier_name}"/>
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Производитель: "/>
+                                    <Run Text="{Binding manufacturers.manufacturer_name}"/>
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Цена: "/>
+                                    <Run Text="{Binding price, StringFormat=C2}"/>
+                                    <Run Text="     "/>
+                                    <Run Text="{Binding oldPrice, StringFormat=C2}" Foreground="Red" TextDecorations="Strikethrough"/>
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Единица измерения: "/>
+                                    <Run Text="{Binding ed_izms.ed_izm_name}"/>
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Количество на складе: "/>
+                                    <Run Text="{Binding count_sklad}"/>
+                                </TextBlock>
+                            </StackPanel>
+                            
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <Button x:Name="ButtonLogOut" Content="Обратно" Width="100" Margin="10" Click="ButtonLogOut_Click"/>
+            <Button x:Name="ButtonOrders" Content="Заказы" Width="100" Margin="10" Click="ButtonOrders_Click"/>
+            <Button x:Name="ButtonAddTovar" Content="Добавить" Width="100" Margin="10" Click="ButtonAddTovar_Click"/>
+            <Button x:Name="ButtonDeleteTovar" Content="Удалить" Width="100" Margin="10" Click="ButtonDeleteTovar_Click"/>
+        </StackPanel>
+        
+    </Grid>
+</Page>
